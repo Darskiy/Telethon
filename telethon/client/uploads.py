@@ -143,6 +143,7 @@ class UploadMethods:
             nosound_video: bool = None,
             send_as: typing.Optional['hints.EntityLike'] = None,
             message_effect_id: typing.Optional[int] = None,
+            quick_reply_shortcut: typing.Optional['TypeInputQuickReplyShortcut'] = None,
             **kwargs) -> typing.Union[typing.List[typing.Any], typing.Any]:
         """
         Sends message with the given file to the specified entity.
@@ -342,6 +343,9 @@ class UploadMethods:
             message_effect_id (`int`, optional):
                 Unique identifier of the message effect to be added to the message; for private chats only
 
+            quick_reply_shortcut (`TypeInputQuickReplyShortcut`, optional):
+                Whether to add the chat to quick replies shortcut or not.
+
         Returns
             The `Message <telethon.tl.custom.message.Message>` (or messages)
             containing the sent file, or messages if a list of them was passed.
@@ -441,7 +445,8 @@ class UploadMethods:
                     parse_mode=parse_mode, silent=silent, schedule=schedule,
                     supports_streaming=supports_streaming, clear_draft=clear_draft,
                     force_document=force_document, background=background,
-                    send_as=send_as, message_effect_id=message_effect_id
+                    send_as=send_as, message_effect_id=message_effect_id,
+                    quick_reply_shortcut=quick_reply_shortcut
                 )
                 file = file[10:]
                 captions = captions[10:]
@@ -479,7 +484,7 @@ class UploadMethods:
             schedule_date=schedule, clear_draft=clear_draft,
             background=background,
             send_as=await self.get_input_entity(send_as) if send_as else None,
-            effect=message_effect_id
+            effect=message_effect_id, quick_reply_shortcut=quick_reply_shortcut
         )
         return self._get_response_message(request, await self(request), entity)
 
@@ -490,7 +495,8 @@ class UploadMethods:
                           supports_streaming=None, clear_draft=None,
                           force_document=False, background=None, ttl=None,
                           send_as: typing.Optional['hints.EntityLike'] = None,
-                          message_effect_id: typing.Optional[int] = None):
+                          message_effect_id: typing.Optional[int] = None,
+                          quick_reply_shortcut: typing.Optional['TypeInputQuickReplyShortcut'] = None):
         """Specialized version of .send_file for albums"""
         # We don't care if the user wants to avoid cache, we will use it
         # anyway. Why? The cached version will be exactly the same thing
@@ -567,7 +573,7 @@ class UploadMethods:
             silent=silent, schedule_date=schedule, clear_draft=clear_draft,
             background=background,
             send_as=await self.get_input_entity(send_as) if send_as else None,
-            effect=message_effect_id
+            effect=message_effect_id, quick_reply_shortcut=quick_reply_shortcut
         )
         result = await self(request)
 

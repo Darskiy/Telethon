@@ -887,7 +887,8 @@ class MessageMethods:
                 nosound_video=nosound_video,
                 send_as=send_as, message_effect_id=message_effect_id,
                 allow_paid_stars=allow_paid_stars,
-                suggested_post=suggested_post
+                suggested_post=suggested_post,
+                quick_reply_shortcut=quick_reply_shortcut
             )
 
         entity = await self.get_input_entity(entity)
@@ -918,7 +919,8 @@ class MessageMethods:
                     formatting_entities=message.entities,
                     parse_mode=None,  # explicitly disable parse_mode to force using even empty formatting_entities
                     schedule=schedule,
-                    send_as=send_as, message_effect_id=message_effect_id
+                    send_as=send_as, message_effect_id=message_effect_id,
+                    quick_reply_shortcut=quick_reply_shortcut
                 )
 
             request = functions.messages.SendMessageRequest(
@@ -940,7 +942,8 @@ class MessageMethods:
                 send_as=await self.get_input_entity(send_as) if send_as else None,
                 effect=message_effect_id,
                 allow_paid_stars=allow_paid_stars,
-                suggested_post=suggested_post
+                suggested_post=suggested_post,
+                quick_reply_shortcut=quick_reply_shortcut
             )
             message = message.message
         else:
@@ -969,7 +972,8 @@ class MessageMethods:
                 send_as=await self.get_input_entity(send_as) if send_as else None,
                 effect=message_effect_id,
                 allow_paid_stars=allow_paid_stars,
-                suggested_post=suggested_post
+                suggested_post=suggested_post,
+                quick_reply_shortcut=quick_reply_shortcut
             )
 
         result = await self(request)

@@ -21,7 +21,7 @@ async def test_send_message_with_file_forwards_args():
         if name in {'message'}:
             continue  # renamed
 
-        if name in {'link_preview'}:
+        if name in {'link_preview', 'update_stickersets_order'}:
             continue  # make no sense in send_file
 
         arguments[name] = value
@@ -79,6 +79,9 @@ class TestMessageMethods:
                 force_document=False, thumb=None, buttons=None,
                 clear_draft=False, schedule=None, supports_streaming=False,
                 comment_to=None, background=None, nosound_video=None,
-                send_as=None, message_effect_id=None,
+                send_as=None, message_effect_id=None, noforwards=False, 
+                invert_media=False, allow_paid_floodskip=False, 
+                schedule_repeat_period=None, allow_paid_stars=None, 
+                suggested_post=None, quick_reply_shortcut=None
             )
             assert result == expected_result
